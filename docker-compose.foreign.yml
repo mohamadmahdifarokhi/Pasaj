@@ -1,0 +1,54 @@
+# Docker Compose for the Foreign Server (Scraper Service)
+# Deploy this on a server in Germany/Netherlands.
+#
+# This service handles:
+# - Instagram content scraping for bulk imports
+# - Content replication to Bunny.net CDN
+# - Communication with the Iran server
+#
+# Usage:
+#   docker compose -f docker-compose.foreign.yml up -d
+#
+# Requirements: 11.1, 11.2
+
+services:
+  # Foreign Scraper Service (NestJS)
+  foreign-scraper:
+    build:
+      context: .
+      dockerfile: ./packages/backend/Dockerfile.foreign
+    container_name: pasaj-foreign-scraper
+    restart: unless-stopped
+    ports:
+      - '3002:3002'
+    env_file:
+      - .env.foreign
+    environment:
+      NODE_ENV: production
+      SERVER_ROLE: foreign
+      FOREIGN_SERVER_PORT: 3002
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:3002/api/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '5'
+    networks:
+      - foreign-network
+
+networks:
+  foreign-network:
+    driver: bridge

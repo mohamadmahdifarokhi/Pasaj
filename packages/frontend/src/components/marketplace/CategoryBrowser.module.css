@@ -1,0 +1,44 @@
+/*
+ * Canonical CategoryBrowser CSS (design: "Marketplace explore → CategoryBrowser").
+ *
+ * Below 768px the card row scrolls horizontally with scroll-snap + momentum,
+ * and the WRAPPER clips the inline-axis overflow with `overflow-x: clip` so the
+ * inner scroll never leaks to the document body (Requirement 5.8 — no page-level
+ * horizontal overflow; supports property test 5.6). We use `clip` rather than
+ * `hidden` because `clip` preserves the child's inline-axis scroll while still
+ * preventing ancestors from being asked to scroll horizontally.
+ *
+ * At ≥768px the row wraps (`flex-wrap`) and overflow is released (`visible`).
+ *
+ * Class names are emitted globally so the literal `.category-browser` /
+ * `.category-browser-wrapper` selectors match the design contract and the
+ * cross-cutting overflow property test.
+ */
+
+:global(.category-browser-wrapper) {
+  overflow-x: clip;
+}
+
+:global(.category-browser) {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+:global(.category-browser) > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 768px) {
+  :global(.category-browser) {
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+
+  :global(.category-browser-wrapper) {
+    overflow-x: visible;
+  }
+}

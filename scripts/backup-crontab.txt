@@ -1,0 +1,33 @@
+# Pasaj Platform — Database Backup Cron Schedule
+#
+# Requirement 22.1: Full database backup every 24 hours
+# Requirement 22.6: Incremental backups every 6 hours
+#
+# To install:
+#   crontab /path/to/backup-crontab.txt
+#
+# Or append to existing crontab:
+#   crontab -l | cat - /path/to/backup-crontab.txt | crontab -
+#
+# Environment variables must be set in the crontab or sourced from a file.
+# Example: add these lines before the cron entries:
+#   MONGODB_URI=mongodb://user:password@localhost:27017/pasaj
+#   BACKUP_DIR=/backups/mongodb
+#   BACKUP_RETENTION_DAYS=30
+#   S3_BUCKET=pasaj-backups
+#
+# Iran Standard Time (IRST) is UTC+3:30.
+# The cron daemon uses the system timezone.
+# Adjust times below if the server is not set to IRST.
+
+# Full backup — daily at 02:00 AM Iran time (22:30 UTC previous day)
+# Requirement 22.1
+30 22 * * * /opt/pasaj/scripts/backup-full.sh >> /backups/mongodb/cron.log 2>&1
+
+# Incremental backups — every 6 hours at 00:00, 06:00, 12:00, 18:00 Iran time
+# (20:30, 02:30, 08:30, 14:30 UTC)
+# Requirement 22.6
+30 20 * * * /opt/pasaj/scripts/backup-incremental.sh >> /backups/mongodb/cron.log 2>&1
+30 2  * * * /opt/pasaj/scripts/backup-incremental.sh >> /backups/mongodb/cron.log 2>&1
+30 8  * * * /opt/pasaj/scripts/backup-incremental.sh >> /backups/mongodb/cron.log 2>&1
+30 14 * * * /opt/pasaj/scripts/backup-incremental.sh >> /backups/mongodb/cron.log 2>&1

@@ -1,0 +1,23 @@
+{
+  "name": "@pasaj/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end tests (Cucumber + Playwright) for the Pasaj platform",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:headed": "HEADED=1 cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:ui": "cucumber-js --tags @ui",
+    "test:a11y": "cucumber-js --tags @a11y",
+    "test:api": "cucumber-js --tags @api",
+    "report": "cucumber-js --format html:reports/report.html"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@cucumber/cucumber": "^11.1.1",
+    "@playwright/test": "^1.49.1",
+    "playwright": "^1.49.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

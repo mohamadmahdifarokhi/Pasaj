@@ -1,0 +1,279 @@
+import { Injectable, Logger, BadRequestException } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model, Types } from 'mongoose';
+import * as webpush from 'web-push';
+import { PushSubscription, PushSubscriptionDocument } from './schemas/push-subscription.schema';
+import { PushSubscriptionDto, SendPushNotificationDto } from './dto/push-subscription.dto';
+
+/**
+ * Push Notification Service
+ *
+ * Handles Web Push API subscriptions and sending push notifications
+ *
+ * Task 9.5: Implement push notifications
+ * Requirement 10.9: Support push notifications for important updates when online
+ */
+@Injectable()
+export class PushNotificationService {
+  private readonly logger = new Logger(PushNotificationService.name);
+
+  constructor(
+    @InjectModel(PushSubscription.name)
+    private pushSubscriptionModel: Model<PushSubscriptionDocument>,
+  ) {
+    this.initializeWebPush();
+  }
+
+  /**
+   * Initialize Web Push with VAPID keys
+   * VAPID keys should be generated once and stored in environment variables
+   */
+  private initializeWebPush(): void {
+    const vapidPublicKey = process.env.VAPID_PUBLIC_KEY;
+    const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
+    const vapidSubject = process.env.VAPID_SUBJECT || 'mailto:support@pasaj.ir';
+
+    if (!vapidPublicKey || !vapidPrivateKey) {
+      this.logger.warn(
+        'VAPID keys not configured. Push notifications will not work. ' +
+        'Generate keys using: npx web-push generate-vapid-keys'
+      );
+      return;
+    }
+
+    webpush.setVapidDetails(
+      vapidSubject,
+      vapidPublicKey,
+      vapidPrivateKey
+    );
+
+    this.logger.log('Web Push initialized with VAPID keys');
+  }
+
+  /**
+   * Get VAPID public key for client-side subscription
+   */
+  getVapidPublicKey(): string {
+    const publicKey = process.env.VAPID_PUBLIC_KEY;
+    if (!publicKey) {
+      throw new BadRequestException('VAPID public key not configured');
+    }
+    return publicKey;
+  }
+
+  /**
+   * Subscribe a user to push notifications
+   * Stores the subscription in the database
+   */
+  async subscribe(
+    userId: string,
+    subscription: PushSubscriptionDto,
+    userAgent?: string,
+  ): Promise<PushSubscriptionDocument> {
+    try {
+      // Check if subscription already exists
+      const existing = await this.pushSubscriptionModel.findOne({
+        userId: new Types.ObjectId(userId),
+        endpoint: subscription.endpoint,
+      });
+
+      if (existing) {
+        // Update existing subscription
+        existing.keys = subscription.keys;
+        existing.active = true;
+        existing.userAgent = userAgent;
+        existing.lastUsed = new Date();
+        await existing.save();
+
+        this.logger.log(`Updated push subscription for user ${userId}`);
+        return existing;
+      }
+
+      // Create new subscription
+      const newSubscription = await this.pushSubscriptionModel.create({
+        userId: new Types.ObjectId(userId),
+        endpoint: subscription.endpoint,
+        keys: subscription.keys,
+        active: true,
+        userAgent,
+        lastUsed: new Date(),
+      });
+
+      this.logger.log(`Created push subscription for user ${userId}`);
+      return newSubscription;
+    } catch (error) {
+      this.logger.error(`Failed to subscribe user ${userId}:`, error);
+      throw error;
+    }
+  }
+
+  /**
+   * Unsubscribe a user from push notifications
+   */
+  async unsubscribe(userId: string, endpoint: string): Promise<void> {
+    try {
+      await this.pushSubscriptionModel.deleteOne({
+        userId: new Types.ObjectId(userId),
+        endpoint,
+      });
+
+      this.logger.log(`Unsubscribed user ${userId} from endpoint ${endpoint}`);
+    } catch (error) {
+      this.logger.error(`Failed to unsubscribe user ${userId}:`, error);
+      throw error;
+    }
+  }
+
+  /**
+   * Get all active subscriptions for a user
+   */
+  async getUserSubscriptions(userId: string): Promise<PushSubscriptionDocument[]> {
+    return this.pushSubscriptionModel.find({
+      userId: new Types.ObjectId(userId),
+      active: true,
+    });
+  }
+
+  /**
+   * Send a push notification to a specific user
+   * Sends to all active subscriptions for that user
+   */
+  async sendToUser(
+    userId: string,
+    notification: SendPushNotificationDto,
+  ): Promise<{ sent: number; failed: number }> {
+    const subscriptions = await this.getUserSubscriptions(userId);
+
+    if (subscriptions.length === 0) {
+      this.logger.warn(`No active subscriptions found for user ${userId}`);
+      return { sent: 0, failed: 0 };
+    }
+
+    let sent = 0;
+    let failed = 0;
+
+    // Send to all subscriptions
+    await Promise.all(
+      subscriptions.map(async (subscription) => {
+        try {
+          await this.sendPushNotification(subscription, notification);
+          sent++;
+
+          // Update last used timestamp
+          subscription.lastUsed = new Date();
+          await subscription.save();
+        } catch (error) {
+          failed++;
+          this.logger.error(
+            `Failed to send push notification to subscription ${subscription._id}:`,
+            error
+          );
+
+          // If subscription is invalid (410 Gone), mark as inactive
+          if (error.statusCode === 410) {
+            subscription.active = false;
+            await subscription.save();
+            this.logger.log(`Marked subscription ${subscription._id} as inactive`);
+          }
+        }
+      })
+    );
+
+    this.logger.log(
+      `Sent push notifications to user ${userId}: ${sent} sent, ${failed} failed`
+    );
+
+    return { sent, failed };
+  }
+
+  /**
+   * Send a push notification to multiple users
+   */
+  async sendToUsers(
+    userIds: string[],
+    notification: SendPushNotificationDto,
+  ): Promise<{ sent: number; failed: number }> {
+    let totalSent = 0;
+    let totalFailed = 0;
+
+    await Promise.all(
+      userIds.map(async (userId) => {
+        const result = await this.sendToUser(userId, notification);
+        totalSent += result.sent;
+        totalFailed += result.failed;
+      })
+    );
+
+    return { sent: totalSent, failed: totalFailed };
+  }
+
+  /**
+   * Send a push notification to a specific subscription
+   */
+  private async sendPushNotification(
+    subscription: PushSubscriptionDocument,
+    notification: SendPushNotificationDto,
+  ): Promise<void> {
+    const payload = JSON.stringify({
+      title: notification.title,
+      body: notification.body,
+      icon: notification.icon || '/icons/icon-192x192.png',
+      badge: notification.badge || '/icons/icon-192x192.png',
+      data: notification.data || {},
+      actions: notification.actions || [],
+    });
+
+    const pushSubscription = {
+      endpoint: subscription.endpoint,
+      keys: {
+        p256dh: subscription.keys.p256dh,
+        auth: subscription.keys.auth,
+      },
+    };
+
+    await webpush.sendNotification(pushSubscription, payload);
+  }
+
+  /**
+   * Clean up inactive subscriptions
+   * Should be called periodically (e.g., daily cron job)
+   */
+  async cleanupInactiveSubscriptions(daysInactive: number = 30): Promise<number> {
+    const cutoffDate = new Date();
+    cutoffDate.setDate(cutoffDate.getDate() - daysInactive);
+
+    const result = await this.pushSubscriptionModel.deleteMany({
+      $or: [
+        { active: false },
+        { lastUsed: { $lt: cutoffDate } },
+      ],
+    });
+
+    this.logger.log(`Cleaned up ${result.deletedCount} inactive subscriptions`);
+    return result.deletedCount;
+  }
+
+  /**
+   * Get subscription statistics
+   */
+  async getStatistics(): Promise<{
+    total: number;
+    active: number;
+    inactive: number;
+    byUser: number;
+  }> {
+    const [total, active, inactive, userCount] = await Promise.all([
+      this.pushSubscriptionModel.countDocuments(),
+      this.pushSubscriptionModel.countDocuments({ active: true }),
+      this.pushSubscriptionModel.countDocuments({ active: false }),
+      this.pushSubscriptionModel.distinct('userId').then((users) => users.length),
+    ]);
+
+    return {
+      total,
+      active,
+      inactive,
+      byUser: userCount,
+    };
+  }
+}

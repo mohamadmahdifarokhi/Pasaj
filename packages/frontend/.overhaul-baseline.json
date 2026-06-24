@@ -1,0 +1,405 @@
+{
+  "schema": "ui-ux-overhaul/baseline@1",
+  "capturedAt": "2026-06-08T21:46:21.957Z",
+  "node": "v18.20.8",
+  "tools": {
+    "eslint": {
+      "ran": true,
+      "exitCode": 1,
+      "totalErrors": 2336,
+      "totalWarnings": 126,
+      "perFile": {
+        "src/__tests__/LandingScrollAnimation.test.tsx": {
+          "errors": 116,
+          "warnings": 7
+        },
+        "src/__tests__/offlineContent.test.ts": {
+          "errors": 174,
+          "warnings": 1
+        },
+        "src/__tests__/offlineIntegration.test.tsx": {
+          "errors": 113,
+          "warnings": 0
+        },
+        "src/__tests__/serviceWorker.test.ts": {
+          "errors": 5,
+          "warnings": 5
+        },
+        "src/app/(public)/layout.tsx": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "src/app/[username]/__tests__/json-ld.test.tsx": {
+          "errors": 261,
+          "warnings": 2
+        },
+        "src/app/[username]/__tests__/page.test.tsx": {
+          "errors": 45,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/performance.test.tsx": {
+          "errors": 167,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/responsive.test.tsx": {
+          "errors": 268,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/seo-metadata.test.tsx": {
+          "errors": 157,
+          "warnings": 4
+        },
+        "src/app/[username]/loading.tsx": {
+          "errors": 5,
+          "warnings": 0
+        },
+        "src/app/[username]/not-found.tsx": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/app/[username]/page.test.tsx": {
+          "errors": 73,
+          "warnings": 0
+        },
+        "src/app/[username]/page.tsx": {
+          "errors": 10,
+          "warnings": 4
+        },
+        "src/app/admin/instagram-verify/page.tsx": {
+          "errors": 20,
+          "warnings": 2
+        },
+        "src/app/admin/layout.tsx": {
+          "errors": 16,
+          "warnings": 0
+        },
+        "src/app/admin/login/page.tsx": {
+          "errors": 16,
+          "warnings": 0
+        },
+        "src/app/admin/marketing/page.tsx": {
+          "errors": 21,
+          "warnings": 1
+        },
+        "src/app/admin/pricing/page.tsx": {
+          "errors": 11,
+          "warnings": 1
+        },
+        "src/app/dashboard/analytics/page.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/dashboard/branding/page.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/dashboard/content/page.tsx": {
+          "errors": 159,
+          "warnings": 9
+        },
+        "src/app/dashboard/instagram/page.tsx": {
+          "errors": 61,
+          "warnings": 2
+        },
+        "src/app/dashboard/page.tsx": {
+          "errors": 57,
+          "warnings": 3
+        },
+        "src/app/dashboard/products/[productId]/page-editor/page.tsx": {
+          "errors": 22,
+          "warnings": 2
+        },
+        "src/app/dashboard/products/page.tsx": {
+          "errors": 19,
+          "warnings": 1
+        },
+        "src/app/dashboard/referral/page.tsx": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/app/dashboard/shop-settings/page.tsx": {
+          "errors": 36,
+          "warnings": 5
+        },
+        "src/app/dashboard/social/page.tsx": {
+          "errors": 22,
+          "warnings": 0
+        },
+        "src/app/dashboard/wallet/page.tsx": {
+          "errors": 28,
+          "warnings": 0
+        },
+        "src/app/page.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/products/[productId]/page.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/status/page.tsx": {
+          "errors": 3,
+          "warnings": 0
+        },
+        "src/components/AnalyticsDashboard.tsx": {
+          "errors": 10,
+          "warnings": 0
+        },
+        "src/components/BrandingCustomizer.test.tsx": {
+          "errors": 17,
+          "warnings": 0
+        },
+        "src/components/BrandingCustomizer.tsx": {
+          "errors": 34,
+          "warnings": 3
+        },
+        "src/components/BrandingPreview.tsx": {
+          "errors": 0,
+          "warnings": 3
+        },
+        "src/components/ContentGrid.test.tsx": {
+          "errors": 2,
+          "warnings": 1
+        },
+        "src/components/ContentGrid.tsx": {
+          "errors": 11,
+          "warnings": 1
+        },
+        "src/components/ContentModal.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/ContentModal.tsx": {
+          "errors": 0,
+          "warnings": 2
+        },
+        "src/components/ExploreItemModal.tsx": {
+          "errors": 43,
+          "warnings": 9
+        },
+        "src/components/ImageProductTags.test.tsx": {
+          "errors": 3,
+          "warnings": 0
+        },
+        "src/components/ImageProductTags.tsx": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/components/InstaNav.tsx": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/components/LoadingBar.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/ProductTag.tsx": {
+          "errors": 0,
+          "warnings": 1
+        },
+        "src/components/PushNotificationToggle.example.tsx": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/components/PushNotificationToggle.tsx": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/components/ServiceWorkerRegistration.tsx": {
+          "errors": 4,
+          "warnings": 5
+        },
+        "src/components/SmartSearch.tsx": {
+          "errors": 49,
+          "warnings": 5
+        },
+        "src/components/StorageQuotaWidget.test.tsx": {
+          "errors": 16,
+          "warnings": 0
+        },
+        "src/components/StorageQuotaWidget.tsx": {
+          "errors": 13,
+          "warnings": 0
+        },
+        "src/components/StorefrontExplore.tsx": {
+          "errors": 57,
+          "warnings": 3
+        },
+        "src/components/StorefrontHeader.tsx": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/components/TopBar.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/VideoProductTags.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/__tests__/LandingScrollAnimation.test.tsx": {
+          "errors": 14,
+          "warnings": 1
+        },
+        "src/components/admin/ModerationActionModal.tsx": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/components/admin/ModerationDashboard.test.tsx": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/components/admin/ModerationDashboard.tsx": {
+          "errors": 12,
+          "warnings": 0
+        },
+        "src/components/admin/ModerationTable.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/landing/ExploreSection.tsx": {
+          "errors": 62,
+          "warnings": 3
+        },
+        "src/components/landing/FloorActionPanel.tsx": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/components/landing/Footer.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/landing/HeroSection.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/landing/Navbar.tsx": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/components/landing/PasajMall.tsx": {
+          "errors": 10,
+          "warnings": 0
+        },
+        "src/components/landing/TestimonialsSection.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/ui/AnimatedGradientText.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/ui/Aurora.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/ui/Meteors.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/ui/ShimmerButton.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/hooks/__tests__/useInView.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/hooks/usePushNotifications.ts": {
+          "errors": 2,
+          "warnings": 0
+        },
+        "src/lib/__tests__/cacheMonitoring.test.ts": {
+          "errors": 2,
+          "warnings": 2
+        },
+        "src/lib/__tests__/pushNotifications.test.ts": {
+          "errors": 24,
+          "warnings": 14
+        },
+        "src/lib/pushNotifications.ts": {
+          "errors": 8,
+          "warnings": 11
+        },
+        "src/lib/serviceWorker.ts": {
+          "errors": 5,
+          "warnings": 11
+        },
+        "src/test-utils/vitest.setup.ts": {
+          "errors": 4,
+          "warnings": 1
+        }
+      },
+      "note": null
+    },
+    "typescript": {
+      "ran": true,
+      "exitCode": 2,
+      "totalErrors": 35,
+      "totalWarnings": 0,
+      "perFile": {
+        "src/__tests__/LandingScrollAnimation.test.tsx": {
+          "errors": 6,
+          "warnings": 0
+        },
+        "src/__tests__/offlineContent.test.ts": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/__tests__/offlineIntegration.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/__tests__/serviceWorker.test.ts": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/json-ld.test.tsx": {
+          "errors": 4,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/page.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/performance.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/responsive.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/app/[username]/__tests__/seo-metadata.test.tsx": {
+          "errors": 6,
+          "warnings": 0
+        },
+        "src/app/[username]/page.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        },
+        "src/components/BrandingCustomizer.test.tsx": {
+          "errors": 8,
+          "warnings": 0
+        },
+        "src/components/__tests__/LandingScrollAnimation.test.tsx": {
+          "errors": 1,
+          "warnings": 0
+        }
+      },
+      "note": null
+    },
+    "nextBuild": {
+      "ran": true,
+      "exitCode": 0,
+      "totalErrors": 0,
+      "totalWarnings": 0,
+      "warnings": [],
+      "note": null
+    }
+  },
+  "totals": {
+    "errors": 2371,
+    "warnings": 126
+  }
+}

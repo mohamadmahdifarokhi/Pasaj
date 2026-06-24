@@ -1,0 +1,2 @@
+export * from './image-optimization.service';
+export * from './image-optimization.module';

@@ -1,0 +1,42 @@
+{
+  "name": "pasaj-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pasaj - B2B SaaS platform for Iranian Instagram-based online stores",
+  "scripts": {
+    "dev": "pnpm --parallel --stream dev",
+    "build": "pnpm --recursive --stream build",
+    "lint": "pnpm --recursive --stream lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "type-check": "pnpm --recursive --stream type-check",
+    "test": "pnpm --recursive --stream test",
+    "test:cov": "pnpm --recursive --stream test:cov",
+    "test:backend": "pnpm --filter @pasaj/backend test",
+    "test:frontend": "pnpm --filter @pasaj/frontend test",
+    "test:backend:unit": "pnpm --filter @pasaj/backend test:unit",
+    "test:backend:integration": "pnpm --filter @pasaj/backend test:integration",
+    "test:backend:property": "pnpm --filter @pasaj/backend test:property",
+    "test:shared": "pnpm --filter @pasaj/shared test",
+    "test:coverage": "pnpm --recursive --stream test:coverage",
+    "test:seed": "pnpm --filter @pasaj/backend test:seed",
+    "test:e2e": "npm --prefix e2e test",
+    "test:e2e:smoke": "npm --prefix e2e run test:smoke",
+    "test:e2e:install": "npm --prefix e2e install && npx --prefix e2e playwright install chromium",
+    "clean": "pnpm --recursive --stream clean && rm -rf node_modules"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  }
+}

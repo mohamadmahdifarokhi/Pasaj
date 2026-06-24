@@ -1,0 +1,879 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Persian Fonts - Vazir */
+/* Task 7.9: Optimized font loading with font-display: swap for better performance */
+@font-face {
+  font-family: 'Vazir';
+  src: url('/fonts/Vazir.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* Show fallback font immediately, swap when loaded */
+}
+
+@font-face {
+  font-family: 'Vazir';
+  src: url('/fonts/Vazir-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazir';
+  src: url('/fonts/Vazir-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Persian Fonts - IRANSans */
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/fonts/IRANSans.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/fonts/IRANSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/fonts/IRANSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* RTL Support */
+body {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Prevent accidental horizontal scrolling across all pages/breakpoints */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Media should never overflow its container on small screens */
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* =============================================
+   Instagram-inspired colorful design system
+   ============================================= */
+
+/* Signature gradient text */
+.text-gradient-insta {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 20%, #dc2743 45%, #cc2366 70%, #bc1888 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-candy {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Animated multi-color gradient text */
+.text-gradient-animated {
+  background: linear-gradient(90deg, #f09433, #dc2743, #cc2366, #bc1888, #962fbf, #4f5bd5, #f09433);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Gradient border ring (Instagram story style) */
+.ring-insta {
+  position: relative;
+  background: linear-gradient(45deg, #f09433, #dc2743, #cc2366, #bc1888) border-box;
+  padding: 2px;
+  border-radius: 9999px;
+}
+
+/* Gradient pill button */
+.btn-insta {
+  background: linear-gradient(45deg, #f09433 0%, #dc2743 45%, #cc2366 70%, #bc1888 100%);
+  background-size: 200% 200%;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-insta:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 8px 30px rgba(220, 39, 67, 0.45);
+}
+
+/* Animated gradient surface */
+.surface-aurora {
+  background: linear-gradient(-45deg, #1e1b4b, #4f1d6b, #831843, #1e3a8a);
+  background-size: 400% 400%;
+  animation: gradient-shift 14s ease infinite;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes blob {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+.animate-blob { animation: blob 12s ease-in-out infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Dark mode base — always on (Instagram-style dark UI) */
+.dark body {
+  background-color: #0a0a12;
+  color: #f5f5f5;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0a0a12;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a2a35;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3a3a48;
+}
+
+/* RTL-aware utilities */
+.rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Ensure proper spacing for RTL */
+[dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1;
+}
+
+/* RTL-aware margins and paddings */
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+/* RTL-aware text alignment */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* RTL-aware positioning */
+[dir="rtl"] .left-0 {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .right-0 {
+  right: auto;
+  left: 0;
+}
+
+/* RTL-aware border radius */
+[dir="rtl"] .rounded-l {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 0.25rem;
+  border-bottom-right-radius: 0.25rem;
+}
+
+[dir="rtl"] .rounded-r {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: 0.25rem;
+  border-bottom-left-radius: 0.25rem;
+}
+
+/* Mobile-first responsive base styles */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Form controls keep a comfortable minimum height (they are block/full-width,
+   so this never distorts inline layout). Buttons and links are intentionally
+   NOT forced to 44px globally, because that stretches compact controls
+   (chips, nav pills, icon buttons, inline text links) and breaks layouts
+   across breakpoints. Use the .touch-target utility for explicit tap sizing. */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  min-height: 44px;
+}
+
+/* Opt-in helper to guarantee an accessible 44x44 tap target where needed */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Touch manipulation for better mobile performance */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* Smooth scrolling for better mobile experience */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent text size adjustment on orientation change */
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Custom scrollbar for RTL */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Mobile-optimized scrollbar (thinner on mobile) */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+/* Landing Page Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animation-delay-800 {
+  animation-delay: 800ms;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-40px) translateX(-5px);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translateY(-20px) translateX(-10px);
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scroll-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.6);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Touch-friendly hover states - only apply on non-touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+}
+
+/* Mobile-specific utilities */
+@media (max-width: 640px) {
+  /* Reduce padding on mobile for more content space */
+  .mobile-compact {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  /* Larger text for better readability on mobile */
+  .mobile-text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* Optimize images for mobile */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* Tablet breakpoint optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* Optimize for tablet viewing */
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Prevent zoom on input focus (iOS) */
+@media screen and (max-width: 640px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: #1f2937;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #4b5563;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6b7280;
+  }
+}
+
+/* Task 7.9: Performance optimizations for 3G connections */
+/* Enable GPU acceleration for transforms and animations */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Optimize image rendering */
+img {
+  /* Improve image quality on low-DPI screens */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* High-DPI screens get better quality */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  img {
+    image-rendering: auto;
+  }
+}
+
+/* Content visibility for better rendering performance */
+/* Elements below the fold can be skipped during initial render */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px; /* Estimated height */
+}
+
+/* Optimize animations for low-end devices */
+@media (prefers-reduced-motion: no-preference) {
+  /* Only enable smooth animations on capable devices */
+  .smooth-animation {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Network-aware optimizations */
+/* Reduce animations and effects on slow connections */
+@media (prefers-reduced-data: reduce) {
+  /* Disable non-essential animations */
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Reduce image quality */
+  img {
+    image-rendering: pixelated;
+  }
+}
+
+/* Optimize for touch devices */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+
+  /* Opt-in tap target sizing on touch devices */
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Critical CSS for above-the-fold content */
+/* Inline critical styles to avoid render-blocking */
+.critical-content {
+  /* Ensure above-the-fold content renders immediately */
+  contain: layout style paint;
+}
+
+/* Lazy-loaded content optimization */
+.lazy-content {
+  /* Hint to browser that this content can be deferred */
+  content-visibility: auto;
+}
+
+/* Optimize font loading */
+/* Prevent layout shift during font loading */
+.font-loading {
+  font-display: swap;
+  size-adjust: 100%;
+}
+
+
+/* Pasaj Mall scene animations */
+
+/* Walking people animations */
+@keyframes walk-rtl {
+  0% {
+    right: -10px;
+    transform: translateX(0);
+  }
+  100% {
+    right: calc(100% + 10px);
+    transform: translateX(0);
+  }
+}
+
+@keyframes walk-ltr {
+  0% {
+    right: calc(100% + 10px);
+  }
+  100% {
+    right: -10px;
+  }
+}
+
+/* Walking leg animations */
+@keyframes leg-1 {
+  0%, 100% {
+    transform: rotate(15deg);
+  }
+  50% {
+    transform: rotate(-15deg);
+  }
+}
+
+@keyframes leg-2 {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+.animate-leg-1 {
+  animation: leg-1 0.4s ease-in-out infinite;
+}
+
+.animate-leg-2 {
+  animation: leg-2 0.4s ease-in-out infinite;
+}
+
+/* Stars twinkling */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Cloud drift */
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50px);
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 20s ease-in-out infinite alternate;
+}
+
+/* Slow bounce for store icons */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0) scale(1.1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.15);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+
+/* =============================================
+   Design Token System — Landing Page Redesign
+   Task 1.1: CSS variable token system
+   ============================================= */
+
+:root {
+  --header-h: 72px;
+  --header-h-mobile: 64px;
+  --accent-sky: #38bdf8;
+  --accent-amber: #fbbf24;
+  --accent-violet: #c084fc;
+  --accent-green: #34d399;
+
+  /* ─── Design System tokens (source: design-system/pasaj/MASTER.md) ─────────
+     UI/UX Overhaul Task 1.2 — additive token map. Legacy primary and insta
+     utilities are intentionally left intact so existing components keep rendering. */
+
+  /* Surfaces */
+  --surface-0: #0a0a12;
+  --surface-1: #0f172a;
+  --surface-2: #1e293b;
+
+  /* Brand */
+  --brand-500: #0ea5e9;
+  --brand-600: #0284c7;
+  --brand-700: #0369a1;
+
+  /* Semantic */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger:  #ef4444;
+
+  /* Text */
+  --text-on-dark:   #f8fafc;
+  --muted-on-dark:  #94a3b8;
+  --bg-light:       #f8fafc;
+  --text-on-light:  #020617;
+  --muted-on-light: #475569;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Radii */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-pill: 9999px;
+
+  /* Shadows (dark-aware) */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.4);
+  --shadow-md: 0 6px 16px rgba(2, 6, 23, 0.45);
+  --shadow-lg: 0 18px 40px rgba(2, 6, 23, 0.55);
+  --shadow-glow-brand: 0 0 32px rgba(14, 165, 233, 0.45);
+
+  /* Fluid type scale */
+  --fs-display: clamp(2.25rem, 4vw + 1rem, 5rem);
+  --fs-h1:      clamp(1.75rem, 3vw + 0.75rem, 3.5rem);
+  --fs-h2:      clamp(1.5rem, 2vw + 0.5rem, 2.5rem);
+  --fs-h3:      clamp(1.25rem, 1.5vw + 0.25rem, 1.75rem);
+  --fs-body:    clamp(0.95rem, 0.4vw + 0.85rem, 1.125rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-fast: 180ms;
+  --motion-base: 280ms;
+  --motion-slow: 480ms;
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: var(--header-h-mobile); }
+}
+
+/* UI/UX Overhaul Task 1.4 — prefers-reduced-motion motion-token override.
+   When Reduced_Motion is active, collapse the motion duration tokens to 0ms
+   (≤10ms threshold) so token-driven transitions/animations are effectively
+   instant. Satisfies Req 1.8 (Token_System collapse) and Req 10.7 (platform
+   transition durations ≤10ms). Easing tokens are intentionally left intact —
+   only durations are collapsed. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms; --motion-base: 0ms; --motion-slow: 0ms;
+  }
+}
+
+/* ─── Modal / Sheet animations ─────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.animate-fade-in  { animation: fade-in  var(--motion-base, 280ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both; }
+.animate-slide-up { animation: slide-up var(--motion-base, 280ms) var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both; }
+
+/* ─── Instagram-style video player: center play/pause flash ──────────────── */
+@keyframes insta-pop {
+  0%   { transform: scale(0.7); opacity: 0; }
+  35%  { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+.animate-insta-pop { animation: insta-pop 450ms var(--ease-out, cubic-bezier(0.16,1,0.3,1)) both; }
+
+/* ─── Brand loading / splash animations ──────────────────────────────────── */
+/* Gentle scale + opacity pulse for the logo mark inside loaders. */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1);    opacity: 1;   }
+  50%      { transform: scale(0.92); opacity: 0.7; }
+}
+.animate-pulse-soft { animation: pulse-soft 1.8s ease-in-out infinite; }
+
+/* First-load splash: logo pops in, then the whole screen fades away. */
+@keyframes splash-pop {
+  0%   { transform: scale(0.6) translateY(8px); opacity: 0; }
+  45%  { transform: scale(1)   translateY(0);   opacity: 1; }
+  100% { transform: scale(1)   translateY(0);   opacity: 1; }
+}
+.animate-splash-pop { animation: splash-pop 700ms cubic-bezier(0.16,1,0.3,1) both; }
+
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+.animate-splash-out { animation: splash-out 500ms ease-out 1100ms forwards; }
+
+/* Indeterminate bar sweep for the splash loading line. */
+@keyframes splash-bar {
+  0%   { left: -50%; }
+  100% { left: 100%; }
+}
+.animate-splash-bar { animation: splash-bar 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-bar { animation: none !important; }
+}
+
+/* Shimmer sweep for skeleton placeholders. */
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  animation: shimmer 1.6s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-soft,
+  .animate-splash-pop,
+  .animate-splash-out,
+  .skeleton-shimmer::after { animation: none !important; }
+}
+
+/* UI/UX Overhaul Task 3.3 — sanctioned `.focus-ring` utility.
+   The single sanctioned focus-ring pattern for interactive elements. Renders a
+   ≥2px effective ring at ≥3:1 contrast against any surface token: an inner
+   2px halo in --surface-0 separates the ring from the element, and a 2px
+   --brand-500 ring (#0ea5e9, ≥3:1 against surfaces and light backgrounds)
+   provides the visible indicator. Only shown for keyboard focus via
+   :focus-visible. Equivalent Tailwind:
+   focus-visible:ring-[2px] focus-visible:ring-brand-500
+   focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0 */
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--surface-0),
+    0 0 0 4px var(--brand-500);
+}

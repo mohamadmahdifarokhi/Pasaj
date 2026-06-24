@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Signature Instagram-spectrum gradient (matches .text-gradient-insta) -->
+    <linearGradient id="pasajBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#f09433"/>
+      <stop offset="22%"  stop-color="#e6683c"/>
+      <stop offset="44%"  stop-color="#dc2743"/>
+      <stop offset="64%"  stop-color="#cc2366"/>
+      <stop offset="82%"  stop-color="#bc1888"/>
+      <stop offset="100%" stop-color="#4f5bd5"/>
+    </linearGradient>
+    <linearGradient id="pasajSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app tile -->
+  <rect width="512" height="512" rx="133" fill="url(#pasajBg)"/>
+  <rect width="512" height="512" rx="133" fill="url(#pasajSheen)"/>
+
+  <!-- Outer passage arch (the entrance to the «پاساژ» / arcade) -->
+  <path d="M150 350 L150 240 A106 106 0 0 1 362 240 L362 350"
+        fill="none" stroke="#ffffff" stroke-width="54"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Inner arch giving the passage depth (an arcade seen in perspective) -->
+  <path d="M214 350 L214 246 A42 42 0 0 1 298 246 L298 350"
+        fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="28"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Three dots of «پ» / products on display -->
+  <circle cx="190" cy="408" r="24" fill="#ffffff"/>
+  <circle cx="256" cy="408" r="24" fill="#ffffff"/>
+  <circle cx="322" cy="408" r="24" fill="#ffffff"/>
+</svg>

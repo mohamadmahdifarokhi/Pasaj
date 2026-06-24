@@ -1,0 +1,41 @@
+{
+  "loginUrl": "http://localhost:3001/api/auth/login",
+  "accounts": [
+    {
+      "shop": "زیما پت شاپ",
+      "username": "zimapetshop",
+      "email": "zimapetshop@shops.pasaj.ir",
+      "password": "PasajShop1"
+    },
+    {
+      "shop": "پن او پنسیل",
+      "username": "penopencil",
+      "email": "penopencil@shops.pasaj.ir",
+      "password": "PasajShop1"
+    },
+    {
+      "shop": "لوازم ورزشی لوزی",
+      "username": "lozisport",
+      "email": "lozisport@shops.pasaj.ir",
+      "password": "PasajShop1"
+    },
+    {
+      "shop": "واچ آنلاین",
+      "username": "watchonlineshop",
+      "email": "watchonlineshop@shops.pasaj.ir",
+      "password": "PasajShop1"
+    },
+    {
+      "shop": "هگمتان کالا",
+      "username": "hegmatankala",
+      "email": "hegmatankala@shops.pasaj.ir",
+      "password": "PasajShop1"
+    },
+    {
+      "shop": "فروشگاه حامین",
+      "username": "haminstore",
+      "email": "haminstore@shops.pasaj.ir",
+      "password": "PasajShop1"
+    }
+  ]
+}

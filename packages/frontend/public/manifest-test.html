@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Manifest Test - پاساژ</title>
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            direction: rtl;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+        }
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .icon-item {
+            text-align: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .icon-item img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 PWA Manifest Test - تست مانیفست پاساژ</h1>
+
+    <div id="results"></div>
+
+    <h2>📦 Icons - آیکون‌ها</h2>
+    <div id="icons" class="icon-grid"></div>
+
+    <h2>📄 Manifest Content - محتوای مانیفست</h2>
+    <pre id="manifest"></pre>
+
+    <script>
+        async function testManifest() {
+            const results = document.getElementById('results');
+            const iconsDiv = document.getElementById('icons');
+            const manifestPre = document.getElementById('manifest');
+
+            try {
+                // Fetch manifest
+                const response = await fetch('/manifest.json');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch manifest');
+                }
+
+                const manifest = await response.json();
+
+                // Display manifest
+                manifestPre.textContent = JSON.stringify(manifest, null, 2);
+
+                // Test results
+                let html = '<h2>✅ Test Results - نتایج تست</h2><ul>';
+
+                // Check required fields
+                html += manifest.name ?
+                    `<li class="success">✓ Name: ${manifest.name}</li>` :
+                    '<li class="error">✗ Name missing</li>';
+
+                html += manifest.short_name ?
+                    `<li class="success">✓ Short Name: ${manifest.short_name}</li>` :
+                    '<li class="error">✗ Short Name missing</li>';
+
+                html += manifest.description ?
+                    `<li class="success">✓ Description: ${manifest.description.substring(0, 50)}...</li>` :
+                    '<li class="error">✗ Description missing</li>';
+
+                html += manifest.start_url ?
+                    `<li class="success">✓ Start URL: ${manifest.start_url}</li>` :
+                    '<li class="error">✗ Start URL missing</li>';
+
+                html += manifest.display ?
+                    `<li class="success">✓ Display: ${manifest.display}</li>` :
+                    '<li class="error">✗ Display missing</li>';
+
+                html += manifest.theme_color ?
+                    `<li class="success">✓ Theme Color: ${manifest.theme_color}</li>` :
+                    '<li class="error">✗ Theme Color missing</li>';
+
+                html += manifest.background_color ?
+                    `<li class="success">✓ Background Color: ${manifest.background_color}</li>` :
+                    '<li class="error">✗ Background Color missing</li>';
+
+                html += manifest.lang === 'fa-IR' ?
+                    `<li class="success">✓ Language: ${manifest.lang} (Persian)</li>` :
+                    '<li class="error">✗ Language not set to fa-IR</li>';
+
+                html += manifest.dir === 'rtl' ?
+                    `<li class="success">✓ Direction: ${manifest.dir} (Right-to-Left)</li>` :
+                    '<li class="error">✗ Direction not set to rtl</li>';
+
+                html += manifest.icons && manifest.icons.length > 0 ?
+                    `<li class="success">✓ Icons: ${manifest.icons.length} sizes</li>` :
+                    '<li class="error">✗ No icons defined</li>';
+
+                html += manifest.shortcuts && manifest.shortcuts.length > 0 ?
+                    `<li class="success">✓ Shortcuts: ${manifest.shortcuts.length} defined</li>` :
+                    '<li class="info">ℹ No shortcuts defined (optional)</li>';
+
+                html += manifest.share_target ?
+                    '<li class="success">✓ Share Target: Enabled</li>' :
+                    '<li class="info">ℹ Share Target not configured (optional)</li>';
+
+                html += '</ul>';
+                results.innerHTML = html;
+
+                // Display icons
+                if (manifest.icons) {
+                    manifest.icons.forEach(icon => {
+                        const div = document.createElement('div');
+                        div.className = 'icon-item';
+                        div.innerHTML = `
+                            <img src="${icon.src}" alt="${icon.sizes}">
+                            <div>${icon.sizes}</div>
+                            <small>${icon.purpose || 'any'}</small>
+                        `;
+                        iconsDiv.appendChild(div);
+                    });
+                }
+
+            } catch (error) {
+                results.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+            }
+        }
+
+        // Run test on load
+        testManifest();
+    </script>
+</body>
+</html>

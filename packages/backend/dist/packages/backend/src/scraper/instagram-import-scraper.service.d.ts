@@ -1,0 +1,40 @@
+import { ConfigService } from '@nestjs/config';
+import { InstagramPost, InstagramReel, InstagramStory, InstagramScrapedMedia, InstagramImportOptions, InstagramImportResult, InstagramAccountInfo, InstagramScrapingError } from './instagram-import-scraper.types';
+export declare class InstagramImportScraperService {
+    private readonly configService;
+    private readonly logger;
+    private readonly IG_APP_ID;
+    private readonly PAGE_SIZE;
+    private readonly REQUEST_TIMEOUT;
+    private readonly USER_AGENT;
+    constructor(configService: ConfigService);
+    scrapeAccount(username: string, options: InstagramImportOptions): Promise<InstagramImportResult>;
+    fetchPosts(username: string, userId: string, options: InstagramImportOptions): Promise<InstagramPost[]>;
+    fetchReels(username: string, userId: string, options: InstagramImportOptions): Promise<InstagramReel[]>;
+    fetchStories(username: string, userId: string, options: InstagramImportOptions): Promise<InstagramStory[]>;
+    fetchUserId(username: string): Promise<string>;
+    extractMediaFromNode(node: Record<string, unknown>): InstagramScrapedMedia;
+    fetchAccountInfo(username: string): Promise<InstagramAccountInfo>;
+    classifyError(error: unknown): InstagramScrapingError;
+    private fetchPostsPage;
+    private fetchPostsPageViaGraphQL;
+    private fetchPostsPageViaWebScraping;
+    private fetchReelsPage;
+    private fetchReelsPageViaWebScraping;
+    private fetchStoriesViaGraphApi;
+    private fetchStoriesViaSession;
+    private fetchAccountInfoViaWebScraping;
+    private createScrapingError;
+    private fetchUserIdViaWebScraping;
+    private detectMediaType;
+    private extractMediaUrl;
+    private extractThumbnailUrl;
+    private extractCaption;
+    private extractHashtags;
+    private extractDimensions;
+    private extractDuration;
+    private buildHeaders;
+    private sleep;
+    private getErrorMessage;
+}
+//# sourceMappingURL=instagram-import-scraper.service.d.ts.map

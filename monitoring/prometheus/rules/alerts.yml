@@ -1,0 +1,58 @@
+# Prometheus alerting rules for Pasaj Platform
+# Requirement 23.5: Alert when API response time exceeds 2 seconds
+# Requirement 23.6: Alert when CPU usage exceeds 80% for 5 minutes
+
+groups:
+  - name: pasaj_api_alerts
+    rules:
+      # Requirement 23.5: Alert when API response time exceeds 2 seconds
+      - alert: HighApiResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="pasaj-backend"}[5m])) > 2
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API response time detected"
+          description: "95th percentile response time is above 2 seconds for {{ $labels.route }} (current value: {{ $value }}s)"
+
+      # Alert on high error rate
+      - alert: HighErrorRate
+        expr: rate(http_errors_total{job="pasaj-backend"}[5m]) / rate(http_requests_total{job="pasaj-backend"}[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP error rate"
+          description: "Error rate is above 5% for {{ $labels.route }} (current value: {{ $value }})"
+
+      # Requirement 23.2: Alert on slow database queries
+      - alert: HighSlowQueryRate
+        expr: rate(db_slow_queries_total{job="pasaj-backend"}[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate of slow database queries"
+          description: "Slow queries (>1s) rate is {{ $value }}/s for {{ $labels.collection }}.{{ $labels.operation }}"
+
+  - name: pasaj_system_alerts
+    rules:
+      # Requirement 23.6: Alert when CPU usage exceeds 80% for 5 minutes
+      - alert: HighCpuUsage
+        expr: rate(process_cpu_seconds_total{job="pasaj-backend"}[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage has been above 80% for 5 minutes (current value: {{ $value }})"
+
+      # Alert on high memory usage
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes{job="pasaj-backend"} / 1024 / 1024 > 512
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage is above 512MB (current value: {{ $value }}MB)"

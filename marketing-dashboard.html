@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد مارکتینگ پاساژ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        .task {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .task:hover {
+            background: #e8e8e8;
+            transform: translateX(-5px);
+        }
+
+        .task.completed {
+            opacity: 0.6;
+            border-right-color: #4caf50;
+        }
+
+        .task input[type="checkbox"] {
+            margin-left: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .task-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .task-time {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .message-template {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 2px dashed #667eea;
+            direction: rtl;
+            white-space: pre-wrap;
+            font-family: Tahoma;
+        }
+
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .tool {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .tool:hover {
+            background: #e8e8e8;
+            transform: translateX(-5px);
+        }
+
+        .tool-icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-size: 1.3em;
+        }
+
+        .tool-info h4 {
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .tool-info p {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .urgent {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            margin-right: 5px;
+        }
+
+        .kpi {
+            text-align: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .kpi-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -22px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item.completed::before {
+            background: #4caf50;
+            box-shadow: 0 0 0 3px #4caf50;
+        }
+
+        .timeline-content {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 داشبورد مارکتینگ پاساژ</h1>
+            <p>از صفر تا 100 مشتری در 90 روز</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="customers-count">0</h3>
+                <p>مشتری فعلی</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="customer-progress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3 id="days-count">0</h3>
+                <p>روز از شروع</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="revenue-count">0M</h3>
+                <p>درآمد ماهانه (تومان)</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="dms-today">0</h3>
+                <p>دایرکت امروز</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="dm-progress" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sections">
+            <!-- امروز چیکار کنم -->
+            <div class="section">
+                <div class="section-header">
+                    ⚡ امروز چیکار کنم؟
+                </div>
+                <div class="section-content">
+                    <div class="task" onclick="toggleTask(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateStats()">
+                        <div class="task-title">🌅 چک کردن پیام‌ها</div>
+                        <div class="task-time">15 دقیقه • صبح</div>
+                    </div>
+                    <div class="task" onclick="toggleTask(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateStats()">
+                        <div class="task-title">📨 ارسال 25 دایرکت <span class="urgent">فوری</span></div>
+                        <div class="task-time">1 ساعت • صبح</div>
+                    </div>
+                    <div class="task" onclick="toggleTask(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateStats()">
+                        <div class="task-title">💬 پاسخ به پیام‌ها</div>
+                        <div class="task-time">30 دقیقه • ظهر</div>
+                    </div>
+                    <div class="task" onclick="toggleTask(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateStats()">
+                        <div class="task-title">📱 انتشار یک پست/ریلز</div>
+                        <div class="task-time">20 دقیقه • ظهر</div>
+                    </div>
+                    <div class="task" onclick="toggleTask(this)">
+                        <input type="checkbox" onclick="event.stopPropagation(); updateStats()">
+                        <div class="task-title">🎬 دمو (اگه داری)</div>
+                        <div class="task-time">15 دقیقه • عصر</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پیام دایرکت -->
+            <div class="section">
+                <div class="section-header">
+                    💬 قالب پیام (کپی کن)
+                </div>
+                <div class="section-content">
+                    <div class="message-template" id="message-template">سلام [نام]! 👋
+
+[محصول خاص] عالی بود! 😍
+
+یه سوال: اگه اینستاگرام فردا قطع بشه، فروشاتون چی میشه؟
+
+ما با یک کلیک، پست‌هاتون رو تبدیل به فروشگاه مستقل می‌کنیم - حتی موقع قطعی کار می‌کنه ✅
+
+دوست دارید 5 دقیقه دموش رو ببینید؟ ماه اول رایگانه 🎁</div>
+                    <button class="copy-btn" onclick="copyMessage()">📋 کپی کردن</button>
+                </div>
+            </div>
+
+            <!-- ابزارهای لازم -->
+            <div class="section">
+                <div class="section-header">
+                    🛠️ ابزارهای امروز
+                </div>
+                <div class="section-content">
+                    <div class="tool" onclick="window.open('https://claude.ai', '_blank')">
+                        <div class="tool-icon">🤖</div>
+                        <div class="tool-info">
+                            <h4>Claude</h4>
+                            <p>نوشتن محتوا • رایگان</p>
+                        </div>
+                    </div>
+                    <div class="tool" onclick="window.open('https://canva.com', '_blank')">
+                        <div class="tool-icon">🎨</div>
+                        <div class="tool-info">
+                            <h4>Canva</h4>
+                            <p>طراحی پست • رایگان</p>
+                        </div>
+                    </div>
+                    <div class="tool" onclick="window.open('https://instagram.com', '_blank')">
+                        <div class="tool-icon">📸</div>
+                        <div class="tool-info">
+                            <h4>Instagram</h4>
+                            <p>کانال اصلی جذب</p>
+                        </div>
+                    </div>
+                    <div class="tool" onclick="window.open('https://capcut.com', '_blank')">
+                        <div class="tool-icon">🎬</div>
+                        <div class="tool-info">
+                            <h4>CapCut</h4>
+                            <p>ادیت ویدیو • رایگان</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="section">
+                <div class="section-header">
+                    📊 اعداد مهم این هفته
+                </div>
+                <div class="section-content">
+                    <div class="kpi">
+                        <div class="kpi-value" id="weekly-dms">0 / 150</div>
+                        <div class="kpi-label">دایرکت هفتگی</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value" id="weekly-responses">0</div>
+                        <div class="kpi-label">پاسخ مثبت (هدف: 15)</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value" id="weekly-demos">0</div>
+                        <div class="kpi-label">دمو (هدف: 5)</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value" id="weekly-customers">0</div>
+                        <div class="kpi-label">مشتری جدید (هدف: 3)</div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-success" onclick="updateKPI('weekly-dms')">+ دایرکت</button>
+                        <button class="btn btn-success" onclick="updateKPI('weekly-responses')">+ پاسخ</button>
+                        <button class="btn btn-success" onclick="updateKPI('weekly-demos')">+ دمو</button>
+                        <button class="btn btn-success" onclick="updateKPI('weekly-customers')">+ مشتری</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="section">
+                <div class="section-header">
+                    📅 نقشه راه
+                </div>
+                <div class="section-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-date">روز 1-7</div>
+                                <div>راه‌اندازی + اولین 2-5 مشتری</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-date">روز 30</div>
+                                <div>20 مشتری (3M تومان)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-date">روز 60</div>
+                                <div>50 مشتری (7.5M تومان)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-content">
+                                <div class="timeline-date">روز 90</div>
+                                <div>100 مشتری (15M تومان) 🎉</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قوانین طلایی -->
+            <div class="section">
+                <div class="section-header">
+                    🔥 قوانین طلایی
+                </div>
+                <div class="section-content">
+                    <div style="line-height: 2; padding: 10px;">
+                        <p><strong>1. قانون 80/20:</strong></p>
+                        <p>80% وقت = دایرکت + دمو</p>
+                        <p>20% وقت = محتوا</p>
+                        <br>
+                        <p><strong>2. قانون 2 ساعت:</strong></p>
+                        <p>پاسخ در کمتر از 2 ساعت</p>
+                        <br>
+                        <p><strong>3. قانون 3 تا:</strong></p>
+                        <p>حداکثر 3 فالوآپ</p>
+                        <br>
+                        <p><strong>4. پیام اصلی:</strong></p>
+                        <p style="color: #667eea; font-weight: bold;">"اگه فردا اینستاگرام بسته بشه، فروشت چی میشه؟"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- هزینه‌ها -->
+            <div class="section">
+                <div class="section-header">
+                    💰 هزینه‌های ماهانه
+                </div>
+                <div class="section-content">
+                    <div class="kpi">
+                        <div class="kpi-value">150K</div>
+                        <div class="kpi-label">دامنه (یکبار)</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value">300K</div>
+                        <div class="kpi-label">هاست (ماهانه)</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-value">0</div>
+                        <div class="kpi-label">ابزارها (رایگان)</div>
+                    </div>
+                    <div class="kpi" style="background: #667eea; color: white;">
+                        <div class="kpi-value" style="color: white;">450K</div>
+                        <div class="kpi-label" style="color: white;">مجموع (ماه اول)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- اقدام فوری -->
+            <div class="section">
+                <div class="section-header">
+                    🚨 اقدام فوری
+                </div>
+                <div class="section-content">
+                    <div style="text-align: center; padding: 20px;">
+                        <h3 style="color: #333; margin-bottom: 20px;">الان چیکار کنم؟</h3>
+                        <div class="btn-group" style="flex-direction: column;">
+                            <button class="btn btn-primary" onclick="alert('1. برو به namecheap.com یا iranserver.com\n2. سرچ کن: pasaj یا pasaj-shop\n3. خرید کن (.ir یا .com)')">1. خرید دامنه + هاست</button>
+                            <button class="btn btn-primary" onclick="alert('1. برو اینستاگرام\n2. سرچ کن: #فروشگاه_اینستاگرامی\n3. 50 تا پیج انتخاب کن\n4. لیست کن در Excel')">2. لیست 50 فروشگاه</button>
+                            <button class="btn btn-primary" onclick="alert('1. برو Claude.ai\n2. بخون: AI_TOOLS_GUIDE.md\n3. کپی کن پرامپت\n4. 5 تا پست بساز')">3. تولید محتوا</button>
+                            <button class="btn btn-warning" onclick="window.open('https://claude.ai', '_blank')">باز کردن Claude</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load saved data
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('pasajMarketing') || '{}');
+            document.getElementById('customers-count').textContent = data.customers || 0;
+            document.getElementById('days-count').textContent = data.days || 0;
+            document.getElementById('revenue-count').textContent = (data.customers * 0.15 || 0).toFixed(1) + 'M';
+            document.getElementById('dms-today').textContent = data.dmsToday || 0;
+            document.getElementById('weekly-dms').textContent = (data.weeklyDms || 0) + ' / 150';
+            document.getElementById('weekly-responses').textContent = data.weeklyResponses || 0;
+            document.getElementById('weekly-demos').textContent = data.weeklyDemos || 0;
+            document.getElementById('weekly-customers').textContent = data.weeklyCustomers || 0;
+
+            updateProgress();
+        }
+
+        function saveData() {
+            const data = {
+                customers: parseInt(document.getElementById('customers-count').textContent),
+                days: parseInt(document.getElementById('days-count').textContent),
+                dmsToday: parseInt(document.getElementById('dms-today').textContent),
+                weeklyDms: parseInt(document.getElementById('weekly-dms').textContent.split('/')[0].trim()),
+                weeklyResponses: parseInt(document.getElementById('weekly-responses').textContent),
+                weeklyDemos: parseInt(document.getElementById('weekly-demos').textContent),
+                weeklyCustomers: parseInt(document.getElementById('weekly-customers').textContent)
+            };
+            localStorage.setItem('pasajMarketing', JSON.stringify(data));
+        }
+
+        function updateProgress() {
+            const customers = parseInt(document.getElementById('customers-count').textContent);
+            const dmsToday = parseInt(document.getElementById('dms-today').textContent);
+
+            document.getElementById('customer-progress').style.width = Math.min((customers / 100) * 100, 100) + '%';
+            document.getElementById('dm-progress').style.width = Math.min((dmsToday / 25) * 100, 100) + '%';
+        }
+
+        function toggleTask(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed');
+            updateStats();
+        }
+
+        function updateStats() {
+            const completedTasks = document.querySelectorAll('.task.completed').length;
+            // Update dms today based on task completion
+            if (document.querySelectorAll('.task')[1].classList.contains('completed')) {
+                document.getElementById('dms-today').textContent = '25';
+            }
+            updateProgress();
+            saveData();
+        }
+
+        function copyMessage() {
+            const message = document.getElementById('message-template').textContent;
+            navigator.clipboard.writeText(message).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ کپی شد!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        function updateKPI(id) {
+            const element = document.getElementById(id);
+            if (id === 'weekly-dms') {
+                const current = parseInt(element.textContent.split('/')[0].trim());
+                element.textContent = Math.min(current + 25, 150) + ' / 150';
+            } else if (id === 'weekly-customers') {
+                const current = parseInt(element.textContent);
+                const newValue = current + 1;
+                element.textContent = newValue;
+                // Update main customer count
+                document.getElementById('customers-count').textContent =
+                    parseInt(document.getElementById('customers-count').textContent) + 1;
+                document.getElementById('revenue-count').textContent =
+                    (parseInt(document.getElementById('customers-count').textContent) * 0.15).toFixed(1) + 'M';
+            } else {
+                const current = parseInt(element.textContent);
+                element.textContent = current + 1;
+            }
+            updateProgress();
+            saveData();
+        }
+
+        // Initialize
+        loadData();
+
+        // Update days counter
+        const startDate = localStorage.getItem('pasajStartDate');
+        if (!startDate) {
+            localStorage.setItem('pasajStartDate', new Date().toISOString());
+        } else {
+            const days = Math.floor((new Date() - new Date(startDate)) / (1000 * 60 * 60 * 24));
+            document.getElementById('days-count').textContent = days;
+            saveData();
+        }
+    </script>
+</body>
+</html>

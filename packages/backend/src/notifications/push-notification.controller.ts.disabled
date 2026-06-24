@@ -1,0 +1,155 @@
+import {
+  Controller,
+  Post,
+  Delete,
+  Get,
+  Body,
+  UseGuards,
+  Request,
+  HttpCode,
+  HttpStatus,
+  Headers,
+} from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { PushNotificationService } from './push-notification.service';
+import { PushSubscriptionDto } from './dto/push-subscription.dto';
+
+/**
+ * Push Notification Controller
+ *
+ * Handles push notification subscription management
+ *
+ * Task 9.5: Implement push notifications
+ * Requirement 10.9: Support push notifications for important updates when online
+ */
+@Controller('notifications/push')
+export class PushNotificationController {
+  constructor(private readonly pushNotificationService: PushNotificationService) {}
+
+  /**
+   * Get VAPID public key for client-side subscription
+   * Public endpoint - no authentication required
+   *
+   * GET /api/notifications/push/vapid-public-key
+   */
+  @Get('vapid-public-key')
+  getVapidPublicKey(): { publicKey: string } {
+    return {
+      publicKey: this.pushNotificationService.getVapidPublicKey(),
+    };
+  }
+
+  /**
+   * Subscribe to push notifications
+   * Stores the subscription for the authenticated user
+   *
+   * POST /api/notifications/push/subscribe
+   */
+  @Post('subscribe')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.CREATED)
+  async subscribe(
+    @Request() req,
+    @Body() subscription: PushSubscriptionDto,
+    @Headers('user-agent') userAgent?: string,
+  ): Promise<{ message: string; subscriptionId: string }> {
+    const userId = req.user.userId;
+    const result = await this.pushNotificationService.subscribe(
+      userId,
+      subscription,
+      userAgent,
+    );
+
+    return {
+      message: 'Successfully subscribed to push notifications',
+      subscriptionId: result._id.toString(),
+    };
+  }
+
+  /**
+   * Unsubscribe from push notifications
+   * Removes the subscription for the authenticated user
+   *
+   * DELETE /api/notifications/push/unsubscribe
+   */
+  @Delete('unsubscribe')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async unsubscribe(
+    @Request() req,
+    @Body() body: { endpoint: string },
+  ): Promise<{ message: string }> {
+    const userId = req.user.userId;
+    await this.pushNotificationService.unsubscribe(userId, body.endpoint);
+
+    return {
+      message: 'Successfully unsubscribed from push notifications',
+    };
+  }
+
+  /**
+   * Get user's active subscriptions
+   * Returns all active push subscriptions for the authenticated user
+   *
+   * GET /api/notifications/push/subscriptions
+   */
+  @Get('subscriptions')
+  @UseGuards(JwtAuthGuard)
+  async getSubscriptions(@Request() req): Promise<{
+    subscriptions: Array<{
+      id: string;
+      endpoint: string;
+      userAgent?: string;
+      lastUsed?: Date;
+      createdAt?: Date;
+    }>;
+  }> {
+    const userId = req.user.userId;
+    const subscriptions = await this.pushNotificationService.getUserSubscriptions(userId);
+
+    return {
+      subscriptions: subscriptions.map((sub) => ({
+        id: sub._id.toString(),
+        endpoint: sub.endpoint,
+        userAgent: sub.userAgent,
+        lastUsed: sub.lastUsed,
+        createdAt: sub.createdAt,
+      })),
+    };
+  }
+
+  /**
+   * Test push notification
+   * Sends a test notification to the authenticated user
+   * Useful for testing the push notification setup
+   *
+   * POST /api/notifications/push/test
+   */
+  @Post('test')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async testNotification(@Request() req): Promise<{
+    message: string;
+    sent: number;
+    failed: number;
+  }> {
+    const userId = req.user.userId;
+
+    const result = await this.pushNotificationService.sendToUser(userId, {
+      title: 'تست اعلان پاساژ',
+      body: 'این یک اعلان تستی است. سیستم اعلان‌های شما به درستی کار می‌کند!',
+      icon: '/icons/icon-192x192.png',
+      badge: '/icons/icon-192x192.png',
+      data: {
+        type: 'test',
+        timestamp: new Date().toISOString(),
+      },
+    });
+
+    return {
+      message: 'Test notification sent',
+      sent: result.sent,
+      failed: result.failed,
+    };
+  }
+}

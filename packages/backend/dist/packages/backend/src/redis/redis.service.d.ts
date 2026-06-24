@@ -1,0 +1,67 @@
+import { OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import Redis from 'ioredis';
+export declare const REDIS_KEY_PATTERNS: {
+    readonly SESSION: (sessionId: string) => string;
+    readonly CACHE: (resource: string, id: string) => string;
+    readonly RATE_LIMIT: (userId: string, endpoint: string) => string;
+    readonly UPLOAD_SESSION: (sessionId: string) => string;
+    readonly BATCH_UPLOAD_SESSION: (batchId: string) => string;
+    readonly STORAGE_USAGE: (userId: string) => string;
+    readonly SUBSCRIPTION: (userId: string) => string;
+    readonly PROCESSING_STATUS: (contentId: string) => string;
+    readonly ANALYTICS_BUFFER: (date: string) => string;
+    readonly STORAGE_WARNING_SENT: (userId: string) => string;
+    readonly LOW_STOCK_ALERT: (productId: string) => string;
+};
+export declare const REDIS_TTL: {
+    readonly SESSION: number;
+    readonly CACHE_SHORT: number;
+    readonly CACHE_MEDIUM: number;
+    readonly CACHE_LONG: number;
+    readonly RATE_LIMIT: number;
+    readonly UPLOAD_SESSION: number;
+    readonly STORAGE_USAGE: number;
+    readonly SUBSCRIPTION: number;
+    readonly PROCESSING_STATUS: number;
+    readonly ANALYTICS_BUFFER: number;
+};
+export declare class RedisService implements OnModuleInit, OnModuleDestroy {
+    private readonly configService;
+    private readonly logger;
+    private client;
+    private isConnected;
+    constructor(configService: ConfigService);
+    onModuleInit(): Promise<void>;
+    onModuleDestroy(): Promise<void>;
+    private connect;
+    private disconnect;
+    getClient(): Redis;
+    isReady(): boolean;
+    set(key: string, value: string, ttl?: number): Promise<void>;
+    get(key: string): Promise<string | null>;
+    del(key: string): Promise<number>;
+    exists(key: string): Promise<boolean>;
+    expire(key: string, seconds: number): Promise<boolean>;
+    incr(key: string): Promise<number>;
+    decr(key: string): Promise<number>;
+    setJson<T>(key: string, value: T, ttl?: number): Promise<void>;
+    getJson<T>(key: string): Promise<T | null>;
+    mget(...keys: string[]): Promise<(string | null)[]>;
+    delByPattern(pattern: string): Promise<number>;
+    keys(pattern: string): Promise<string[]>;
+    hset(key: string, field: string, value: string): Promise<number>;
+    hget(key: string, field: string): Promise<string | null>;
+    hgetall(key: string): Promise<Record<string, string>>;
+    hdel(key: string, ...fields: string[]): Promise<number>;
+    lpush(key: string, ...values: string[]): Promise<number>;
+    rpush(key: string, ...values: string[]): Promise<number>;
+    lpop(key: string): Promise<string | null>;
+    rpop(key: string): Promise<string | null>;
+    lrange(key: string, start: number, stop: number): Promise<string[]>;
+    sadd(key: string, ...members: string[]): Promise<number>;
+    smembers(key: string): Promise<string[]>;
+    sismember(key: string, member: string): Promise<boolean>;
+    srem(key: string, ...members: string[]): Promise<number>;
+}
+//# sourceMappingURL=redis.service.d.ts.map

@@ -1,0 +1,58 @@
+##
+# Docker Compose configuration for test services.
+#
+# Provides isolated MongoDB and Redis instances for integration testing.
+# These run on different ports to avoid conflicts with development services.
+#
+# Usage:
+#   docker compose -f docker-compose.test.yml up -d    # Start test services
+#   docker compose -f docker-compose.test.yml down -v  # Stop and clean up
+#
+# The test services use:
+#   - MongoDB: port 27018 (dev uses 27017)
+#   - Redis: port 6381 (dev uses 6380)
+##
+
+services:
+  # Test MongoDB instance
+  mongodb-test:
+    image: mongo:7.0
+    container_name: pasaj-mongodb-test
+    restart: unless-stopped
+    ports:
+      - '27018:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: pasaj_test_admin
+      MONGO_INITDB_ROOT_PASSWORD: pasaj_test_password
+      MONGO_INITDB_DATABASE: pasaj_test
+    tmpfs:
+      - /data/db  # Use tmpfs for faster test execution
+    healthcheck:
+      test: ['CMD-SHELL', 'mongosh localhost:27017/pasaj_test -u pasaj_test_admin -p pasaj_test_password --authenticationDatabase admin --quiet --eval "db.runCommand({ping:1}).ok"']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    networks:
+      - pasaj-test-network
+
+  # Test Redis instance
+  redis-test:
+    image: redis:7-alpine
+    container_name: pasaj-redis-test
+    restart: unless-stopped
+    ports:
+      - '6381:6379'
+    command: redis-server --appendonly no --save ""
+    healthcheck:
+      test: ['CMD', 'redis-cli', '--raw', 'incr', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - pasaj-test-network
+
+networks:
+  pasaj-test-network:
+    driver: bridge

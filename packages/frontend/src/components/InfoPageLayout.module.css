@@ -1,0 +1,56 @@
+/*
+ * Scoped typography for InfoPageLayout content (Requirements 7.2, 7.3, 7.4).
+ *
+ * The platform-wide `.prose-pasaj` utility is owned by globals.css (a separate
+ * task). Until that lands, this co-located module provides working, token-bound
+ * typography so info pages render correctly. The composing component also tags
+ * the article with the global `prose-pasaj` class name so the future global
+ * styles apply automatically once added.
+ */
+.prose {
+  /* Body copy: fluid type + comfortable line-height (1.6–1.8). */
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--muted-on-dark);
+}
+
+.prose :global(h2) {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--text-on-dark);
+  /* ≥ --space-2xl vertical spacing between primary sections (Req 7.4). */
+  margin-block-start: var(--space-2xl);
+  margin-block-end: var(--space-md);
+}
+
+.prose :global(h2:first-child) {
+  margin-block-start: 0;
+}
+
+.prose :global(h3) {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--text-on-dark);
+  margin-block-start: var(--space-xl);
+  margin-block-end: var(--space-sm);
+}
+
+.prose :global(p) {
+  margin-block: var(--space-md);
+}
+
+.prose :global(a) {
+  color: var(--brand-500);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose :global(ul),
+.prose :global(ol) {
+  margin-block: var(--space-md);
+  padding-inline-start: var(--space-lg);
+}
+
+.prose :global(li) {
+  margin-block: var(--space-xs);
+}

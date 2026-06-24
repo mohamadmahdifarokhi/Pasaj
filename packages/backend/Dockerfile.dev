@@ -1,0 +1,44 @@
+# Use a base image that already includes FFmpeg to avoid installation issues
+FROM mwader/static-ffmpeg:7.1 AS ffmpeg
+FROM node:20-alpine
+
+# Copy FFmpeg binaries from the static-ffmpeg image
+COPY --from=ffmpeg /ffmpeg /usr/local/bin/ffmpeg
+COPY --from=ffmpeg /ffprobe /usr/local/bin/ffprobe
+
+# Verify FFmpeg is working
+RUN ffmpeg -version && ffprobe -version
+
+# Set working directory
+WORKDIR /app
+
+# Install pnpm directly using npm with Iranian mirror
+RUN npm config set registry https://registry.npmmirror.com && \
+    npm install -g pnpm@9.15.4
+
+# Configure pnpm to use Iranian registry mirror
+RUN pnpm config set registry https://registry.npmmirror.com
+
+# Copy workspace configuration
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml tsconfig.base.json ./
+
+# Copy all package.json files
+COPY packages/backend/package.json ./packages/backend/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install dependencies for the entire workspace (all packages)
+# Using full install ensures all transitive dependencies are properly linked
+RUN pnpm install --frozen-lockfile
+
+# Copy backend source code
+COPY packages/backend ./packages/backend
+COPY packages/shared ./packages/shared
+
+# Set working directory to backend
+WORKDIR /app/packages/backend
+
+# Expose port
+EXPOSE 3001
+
+# Start development server with hot reload
+CMD ["pnpm", "run", "dev"]

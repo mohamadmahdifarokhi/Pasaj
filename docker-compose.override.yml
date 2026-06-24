@@ -1,0 +1,35 @@
+# Docker Compose Override for Local Development
+# This file is automatically merged with docker-compose.yml
+# Use this for developer-specific configurations
+#
+# Host ports for mongodb/backend/frontend are remapped here to avoid conflicts
+# with other projects already running on this machine (ai-mockup-studio, JamJoys).
+# Containers still talk to each other over the internal docker network using the
+# original ports, so only host-side access changes. The browser-facing URLs are
+# updated to match the remapped host ports.
+
+services:
+  mongodb:
+    # 27017 is taken on the host; expose mongo on 27019 instead.
+    ports: !override
+      - '27019:27017'
+
+  backend:
+    # 3001 is taken on the host; expose the API on 3003 instead.
+    ports: !override
+      - '3003:3001'
+    environment:
+      DEBUG: 'pasaj:*'
+      # Match the remapped host ports for anything the backend hands to clients.
+      FRONTEND_URL: http://localhost:3010
+      API_URL: http://localhost:3003/api
+
+  frontend:
+    # 3000 is taken on the host; expose the frontend on 3010 instead.
+    ports: !override
+      - '3010:3000'
+    environment:
+      NEXT_PUBLIC_STRICT_MODE: 'true'
+      # Browser-side calls must hit the backend's remapped host port.
+      NEXT_PUBLIC_API_URL: http://localhost:3003/api
+      NEXT_PUBLIC_CDN_URL: http://localhost:3003/cdn

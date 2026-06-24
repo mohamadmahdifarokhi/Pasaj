@@ -1,0 +1,134 @@
+import { Model } from 'mongoose';
+import { ConfigService } from '@nestjs/config';
+import { UploadSessionDocument } from '../schemas/upload-session.schema';
+import { BatchUploadSessionDocument } from '../schemas/batch-upload-session.schema';
+import { UserDocument } from '../schemas/user.schema';
+import { ContentDocument } from '../schemas/content.schema';
+import { RedisService } from '../redis/redis.service';
+import { StorageService } from '../storage/storage.service';
+import { SubscriptionService } from '../subscription/subscription.service';
+import { StorageQuotaMonitorService } from '../subscription/storage-quota-monitor.service';
+import { FileFormatValidatorService } from './file-format-validator.service';
+import { FileUploadSecurityService } from './file-upload-security.service';
+import { InitiateUploadDto, InitiateBatchUploadDto } from './dto';
+import { ContentIndexingService } from '../search/content-indexing.service';
+export declare class UploadService {
+    private readonly uploadSessionModel;
+    private readonly batchUploadSessionModel;
+    private readonly userModel;
+    private readonly contentModel;
+    private readonly redisService;
+    private readonly storageService;
+    private readonly subscriptionService;
+    private readonly storageQuotaMonitorService;
+    private readonly fileFormatValidator;
+    private readonly fileUploadSecurityService;
+    private readonly configService;
+    private readonly contentIndexingService;
+    private readonly logger;
+    private readonly CHUNK_SIZE;
+    private readonly SESSION_TTL;
+    private readonly TEMP_STORAGE_PATH;
+    constructor(uploadSessionModel: Model<UploadSessionDocument>, batchUploadSessionModel: Model<BatchUploadSessionDocument>, userModel: Model<UserDocument>, contentModel: Model<ContentDocument>, redisService: RedisService, storageService: StorageService, subscriptionService: SubscriptionService, storageQuotaMonitorService: StorageQuotaMonitorService, fileFormatValidator: FileFormatValidatorService, fileUploadSecurityService: FileUploadSecurityService, configService: ConfigService, contentIndexingService: ContentIndexingService);
+    private ensureTempStorageExists;
+    initiateUpload(userId: string, dto: InitiateUploadDto): Promise<{
+        sessionId: string;
+        chunkSize: number;
+        totalChunks: number;
+        uploadUrls: string[];
+        expiresAt: Date;
+    }>;
+    getSession(sessionId: string): Promise<UploadSessionDocument | null>;
+    resumeUpload(sessionId: string, userId: string): Promise<{
+        sessionId: string;
+        fileName: string;
+        fileSize: number;
+        mimeType: string;
+        contentType: 'video' | 'image';
+        totalChunks: number;
+        chunkSize: number;
+        uploadedChunks: number[];
+        missingChunks: number[];
+        status: string;
+        progress: number;
+        expiresAt: Date;
+        canResume: boolean;
+        message?: string;
+    }>;
+    updateSessionProgress(sessionId: string, chunkIndex: number): Promise<void>;
+    isUploadComplete(sessionId: string): Promise<boolean>;
+    completeSession(sessionId: string, contentId: string): Promise<void>;
+    failSession(sessionId: string, errorMessage: string): Promise<void>;
+    cancelSession(sessionId: string, userId: string): Promise<void>;
+    private storeSessionInRedis;
+    private generateChunkUploadUrls;
+    private checkStorageQuota;
+    private calculateStorageUsage;
+    private validateFileSize;
+    private formatBytes;
+    uploadChunk(sessionId: string, chunkIndex: number, chunkData: Buffer, userId: string): Promise<{
+        sessionId: string;
+        chunkIndex: number;
+        status: 'received' | 'stored';
+        progress: number;
+        uploadedChunks: number;
+        totalChunks: number;
+    }>;
+    private getChunkPath;
+    private getSessionChunkDir;
+    private storeChunk;
+    private chunkExists;
+    getUploadedChunks(sessionId: string): Promise<number[]>;
+    cleanupSessionChunks(sessionId: string): Promise<void>;
+    cleanupExpiredSessions(): Promise<number>;
+    completeUpload(sessionId: string, userId: string): Promise<{
+        contentId: string;
+        status: 'processing' | 'ready' | 'failed';
+        fileHash: string;
+        cdnUrl: string;
+    }>;
+    private mergeChunks;
+    private calculateFileHash;
+    private uploadToCDN;
+    private createContentRecord;
+    initiateBatchUpload(userId: string, dto: InitiateBatchUploadDto): Promise<{
+        batchId: string;
+        totalFiles: number;
+        sessions: Array<{
+            sessionId: string;
+            fileName: string;
+            chunkSize: number;
+            totalChunks: number;
+            uploadUrls: string[];
+            expiresAt: Date;
+        }>;
+        expiresAt: Date;
+    }>;
+    getBatchUploadStatus(batchId: string, userId: string): Promise<{
+        batchId: string;
+        totalFiles: number;
+        status: string;
+        progress: {
+            total: number;
+            completed: number;
+            failed: number;
+            uploading: number;
+            pending: number;
+            percentage: number;
+        };
+        sessions: Array<{
+            sessionId: string;
+            fileName: string;
+            status: string;
+            progress: number;
+            uploadedChunks: number;
+            totalChunks: number;
+        }>;
+        failedFiles: string[];
+        expiresAt: Date;
+    }>;
+    cancelBatchUpload(batchId: string, userId: string): Promise<void>;
+    private getBatchSession;
+    private storeBatchSessionInRedis;
+}
+//# sourceMappingURL=upload.service.d.ts.map

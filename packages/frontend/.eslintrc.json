@@ -1,0 +1,89 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "../../.eslintrc.json"
+  ],
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  },
+  "rules": {
+    "@next/next/no-html-link-for-pages": "off",
+    "react/no-unescaped-entities": "off",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@heroicons/react",
+            "message": "Use lucide-react via @/components/ui/Icon instead. Heroicons is banned (design-system: one icon set = Lucide)."
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["@heroicons/react", "@heroicons/react/*"],
+            "message": "Use lucide-react via @/components/ui/Icon instead. Heroicons is banned (design-system: one icon set = Lucide)."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "JSXAttribute[name.name='className'] Literal[value=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]",
+        "message": "Hard-coded color: use design tokens (bg-surface-*, text-*, border-*, etc.) instead of literal hex/rgb/hsl colors in className. Exempt with `// design-system-exempt: <reason>` if unavoidable."
+      },
+      {
+        "selector": "JSXAttribute[name.name='style'] Property[key.name=/^(color|backgroundColor|borderColor|borderTopColor|borderBottomColor|borderInlineColor|borderBlockColor|outlineColor|boxShadow|fill|stroke)$/] Literal[value=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]",
+        "message": "Hard-coded color: use a design token via var(--token) instead of literal hex/rgb/hsl colors in inline style. Exempt with `// design-system-exempt: <reason>` if unavoidable."
+      },
+      {
+        "selector": "JSXAttribute[name.name='style'] TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]",
+        "message": "Hard-coded color: use a design token via var(--token) instead of literal hex/rgb/hsl colors in inline style. Exempt with `// design-system-exempt: <reason>` if unavoidable."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.test.{ts,tsx}",
+        "**/*.property.test.{ts,tsx}",
+        "src/lib/i18n/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "import/no-named-as-default-member": "off",
+        "import/no-named-as-default": "off"
+      }
+    },
+    {
+      "files": [
+        "src/app/dashboard/**/*.{ts,tsx}",
+        "src/app/(auth)/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "JSXAttribute[name.name='className'] Literal[value=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]",
+            "message": "Hard-coded color: use design tokens (bg-surface-*, text-*, border-*, etc.) instead of literal hex/rgb/hsl colors in className. Exempt with `// design-system-exempt: <reason>` if unavoidable."
+          },
+          {
+            "selector": "JSXAttribute[name.name='style'] Property[key.name=/^(color|backgroundColor|borderColor|borderTopColor|borderBottomColor|borderInlineColor|borderBlockColor|outlineColor|boxShadow|fill|stroke)$/] Literal[value=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]",
+            "message": "Hard-coded color: use a design token via var(--token) instead of literal hex/rgb/hsl colors in inline style. Exempt with `// design-system-exempt: <reason>` if unavoidable."
+          },
+          {
+            "selector": "JSXAttribute[name.name='style'] TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b|rgba?\\(|hsla?\\(/]",
+            "message": "Hard-coded color: use a design token via var(--token) instead of literal hex/rgb/hsl colors in inline style. Exempt with `// design-system-exempt: <reason>` if unavoidable."
+          },
+          {
+            "selector": "JSXAttribute[name.name='className'] Literal[value=/\\binsta-|\\bcandy\\b|\\baurora\\b/]",
+            "message": "Legacy social-commerce gradients (insta-*, candy, aurora) are forbidden in Dashboard chrome and Auth flows. Use semantic surface/brand tokens instead."
+          },
+          {
+            "selector": "JSXAttribute[name.name='className'] TemplateElement[value.raw=/\\binsta-|\\bcandy\\b|\\baurora\\b/]",
+            "message": "Legacy social-commerce gradients (insta-*, candy, aurora) are forbidden in Dashboard chrome and Auth flows. Use semantic surface/brand tokens instead."
+          }
+        ]
+      }
+    }
+  ]
+}

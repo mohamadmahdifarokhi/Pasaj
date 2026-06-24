@@ -1,0 +1,34 @@
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install pnpm directly using npm with Iranian mirror
+RUN npm config set registry https://registry.npmmirror.com && \
+    npm install -g pnpm@9.15.4
+
+# Configure pnpm to use Iranian registry mirror
+RUN pnpm config set registry https://registry.npmmirror.com
+
+# Copy workspace configuration
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml tsconfig.base.json ./
+
+# Copy all package.json files
+COPY packages/frontend/package.json ./packages/frontend/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install dependencies for the entire workspace
+RUN pnpm install --filter frontend --filter shared
+
+# Copy frontend source code
+COPY packages/frontend ./packages/frontend
+COPY packages/shared ./packages/shared
+
+# Set working directory to frontend
+WORKDIR /app/packages/frontend
+
+# Expose port
+EXPOSE 3000
+
+# Start development server with hot reload
+CMD ["pnpm", "run", "dev"]

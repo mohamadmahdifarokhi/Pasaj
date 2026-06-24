@@ -1,0 +1,224 @@
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: pasaj-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: pasaj_admin
+      MONGO_INITDB_ROOT_PASSWORD: pasaj_dev_password
+      MONGO_INITDB_DATABASE: pasaj_dev
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    healthcheck:
+      test: ['CMD-SHELL', 'mongosh localhost:27017/pasaj_dev -u pasaj_admin -p pasaj_dev_password --authenticationDatabase admin --quiet --eval "db.runCommand({ping:1}).ok"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - pasaj-network
+
+  # Redis Cache and Queue
+  redis:
+    image: redis:7-alpine
+    container_name: pasaj-redis
+    restart: unless-stopped
+    ports:
+      - '6380:6379'
+    command: redis-server --appendonly yes --requirepass pasaj_redis_password
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', 'pasaj_redis_password', '--raw', 'incr', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - pasaj-network
+
+  # Typesense Search Engine
+  typesense:
+    image: typesense/typesense:0.25.2
+    container_name: pasaj-typesense
+    restart: unless-stopped
+    ports:
+      - '8108:8108'
+    environment:
+      TYPESENSE_DATA_DIR: /data
+      TYPESENSE_API_KEY: pasaj_typesense_dev_key
+      TYPESENSE_ENABLE_CORS: 'true'
+    volumes:
+      - typesense_data:/data
+    networks:
+      - pasaj-network
+
+  # Backend API (NestJS)
+  backend:
+    build:
+      context: .
+      dockerfile: ./packages/backend/Dockerfile.dev
+    container_name: pasaj-backend
+    restart: unless-stopped
+    ports:
+      - '3001:3001'
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      MONGODB_URI: mongodb://pasaj_admin:pasaj_dev_password@mongodb:27017/pasaj_dev?authSource=admin
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: pasaj_redis_password
+      TYPESENSE_HOST: typesense
+      TYPESENSE_PORT: 8108
+      TYPESENSE_API_KEY: pasaj_typesense_dev_key
+      JWT_SECRET: pasaj_jwt_dev_secret_change_in_production
+      JWT_REFRESH_SECRET: pasaj_jwt_refresh_dev_secret_change_in_production
+      APIFY_TOKEN: REDACTED_APIFY_TOKEN
+      HIKERAPI_KEY: ${HIKERAPI_KEY:-}
+      SYNC_COST_PER_REQUEST_IRR: ${SYNC_COST_PER_REQUEST_IRR:-1200}
+      ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+      ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-true}
+      FRONTEND_URL: http://localhost:3000
+      API_URL: http://localhost:3001/api
+    volumes:
+      - ./packages/backend/src:/app/packages/backend/src
+      - ./packages/backend/package.json:/app/packages/backend/package.json
+      - ./packages/backend/tsconfig.json:/app/packages/backend/tsconfig.json
+      - ./packages/backend/nest-cli.json:/app/packages/backend/nest-cli.json
+      - ./tsconfig.base.json:/app/tsconfig.base.json
+      - ./packages/shared:/app/packages/shared
+      # Persist downloaded media so it survives container restarts
+      - uploads_data:/app/uploads
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      typesense:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'wget', '--spider', '-q', 'http://localhost:3001/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - pasaj-network
+
+  # Frontend (Next.js)
+  frontend:
+    build:
+      context: .
+      dockerfile: ./packages/frontend/Dockerfile.dev
+    container_name: pasaj-frontend
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: development
+      NEXT_PUBLIC_API_URL: http://localhost:3001/api
+      NEXT_PUBLIC_CDN_URL: http://localhost:3001/cdn
+      # Internal API URL for server-side requests (SSR)
+      API_URL_INTERNAL: http://backend:3001/api
+    volumes:
+      - ./packages/frontend/src:/app/packages/frontend/src
+      - ./packages/frontend/public:/app/packages/frontend/public
+      - ./packages/frontend/next.config.js:/app/packages/frontend/next.config.js
+      - ./packages/frontend/tsconfig.json:/app/packages/frontend/tsconfig.json
+      - ./tsconfig.base.json:/app/tsconfig.base.json
+      - ./packages/shared:/app/packages/shared
+    depends_on:
+      backend:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'wget', '--spider', '-q', 'http://localhost:3000']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - pasaj-network
+
+  # Prometheus - Metrics Collection
+  # Requirement 23.1: Monitor API response times with 1-minute granularity
+  # Requirement 23.2: Monitor database query performance
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: pasaj-prometheus
+    restart: unless-stopped
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=90d'
+      - '--web.enable-lifecycle'
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '--spider', '-q', 'http://localhost:9090/-/healthy']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - pasaj-network
+
+  # Grafana - Metrics Visualization
+  # Requirement 23.8: Provide performance dashboard showing key metrics
+  grafana:
+    image: grafana/grafana:10.4.0
+    container_name: pasaj-grafana
+    restart: unless-stopped
+    ports:
+      - '3002:3000'
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: pasaj_grafana_dev
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_SERVER_ROOT_URL: http://localhost:3002
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '--spider', '-q', 'http://localhost:3000/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - pasaj-network
+
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+  redis_data:
+    driver: local
+  typesense_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+  uploads_data:
+    driver: local
+
+networks:
+  pasaj-network:
+    driver: bridge
