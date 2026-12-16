@@ -26,7 +26,7 @@ import {
  * Scraping strategy:
  * 1. Try Instagram's internal web API (requires session cookies)
  * 2. Fall back to public profile page scraping
- * 3. Use instagram-private-api for authenticated access when credentials provided
+ * 3. Use the official Instagram Graph API when authorized credentials are available
  *
  * Requirements: 4.2, 4.3
  */

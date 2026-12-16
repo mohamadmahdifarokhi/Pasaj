@@ -147,7 +147,7 @@ export class InstagramScraperService {
    *
    * Note: This is a placeholder implementation. In production, this would:
    * 1. Use Instagram Graph API with proper authentication
-   * 2. Or use instagram-private-api with user credentials
+   * 2. Or use an authorized third-party service
    * 3. Or use a third-party service that provides story access
    *
    * @param username - Instagram username
@@ -159,7 +159,6 @@ export class InstagramScraperService {
     // For MVP, we'll return empty array as stories require authentication
     // In production, implement one of these approaches:
     // 1. Instagram Graph API (requires user OAuth token)
-    // 2. instagram-private-api (requires Instagram credentials)
     // 3. Third-party service (e.g., Apify, RapidAPI)
 
     // Placeholder: Check if we have Instagram API credentials

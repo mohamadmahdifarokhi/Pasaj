@@ -60,8 +60,8 @@ function makeMockConfigService(overrides: Record<string, string> = {}) {
   const defaults: Record<string, string> = {
     BACKUP_S3_ENDPOINT: 'https://s3.amazonaws.com',
     BACKUP_S3_BUCKET: 'pasaj-backups',
-    BACKUP_S3_ACCESS_KEY_ID: 'AKIAIOSFODNN7EXAMPLE',
-    BACKUP_S3_SECRET_ACCESS_KEY: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
+    BACKUP_S3_ACCESS_KEY_ID: 'test-access-key-id',
+    BACKUP_S3_SECRET_ACCESS_KEY: 'test-secret-access-key',
     BACKUP_S3_REGION: 'eu-central-1',
     BACKUP_S3_PREFIX: 'backups/',
     ...overrides,
@@ -178,8 +178,8 @@ describe('BackupStorageService', () => {
         if (key === 'BACKUP_S3_PREFIX') return 'custom-prefix/db/';
         if (key === 'BACKUP_S3_ENDPOINT') return 'https://s3.amazonaws.com';
         if (key === 'BACKUP_S3_BUCKET') return 'pasaj-backups';
-        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'AKIAIOSFODNN7EXAMPLE';
-        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'test-access-key-id';
+        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'test-secret-access-key';
         if (key === 'BACKUP_S3_REGION') return 'eu-central-1';
         return undefined;
       });
@@ -268,8 +268,8 @@ describe('BackupStorageService', () => {
       configService.get.mockImplementation((key: string) => {
         if (key === 'BACKUP_S3_ENDPOINT') return '';
         if (key === 'BACKUP_S3_BUCKET') return 'pasaj-backups';
-        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'AKIAIOSFODNN7EXAMPLE';
-        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'test-access-key-id';
+        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'test-secret-access-key';
         return undefined;
       });
 
@@ -281,8 +281,8 @@ describe('BackupStorageService', () => {
       configService.get.mockImplementation((key: string) => {
         if (key === 'BACKUP_S3_ENDPOINT') return 'https://s3.amazonaws.com';
         if (key === 'BACKUP_S3_BUCKET') return '';
-        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'AKIAIOSFODNN7EXAMPLE';
-        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'test-access-key-id';
+        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'test-secret-access-key';
         return undefined;
       });
 
@@ -295,7 +295,7 @@ describe('BackupStorageService', () => {
         if (key === 'BACKUP_S3_ENDPOINT') return 'https://s3.amazonaws.com';
         if (key === 'BACKUP_S3_BUCKET') return 'pasaj-backups';
         if (key === 'BACKUP_S3_ACCESS_KEY_ID') return '';
-        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'test-secret-access-key';
         return undefined;
       });
 
@@ -312,8 +312,8 @@ describe('BackupStorageService', () => {
 
       expect(config.endpoint).toBe('https://s3.amazonaws.com');
       expect(config.bucket).toBe('pasaj-backups');
-      expect(config.accessKeyId).toBe('AKIAIOSFODNN7EXAMPLE');
-      expect(config.secretAccessKey).toBe('wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY');
+      expect(config.accessKeyId).toBe('test-access-key-id');
+      expect(config.secretAccessKey).toBe('test-secret-access-key');
       expect(config.region).toBe('eu-central-1');
       expect(config.prefix).toBe('backups/');
     });
@@ -323,8 +323,8 @@ describe('BackupStorageService', () => {
         if (key === 'BACKUP_S3_REGION') return undefined;
         if (key === 'BACKUP_S3_ENDPOINT') return 'https://s3.amazonaws.com';
         if (key === 'BACKUP_S3_BUCKET') return 'pasaj-backups';
-        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'AKIAIOSFODNN7EXAMPLE';
-        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'test-access-key-id';
+        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'test-secret-access-key';
         if (key === 'BACKUP_S3_PREFIX') return 'backups/';
         return undefined;
       });
@@ -338,8 +338,8 @@ describe('BackupStorageService', () => {
         if (key === 'BACKUP_S3_PREFIX') return undefined;
         if (key === 'BACKUP_S3_ENDPOINT') return 'https://s3.amazonaws.com';
         if (key === 'BACKUP_S3_BUCKET') return 'pasaj-backups';
-        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'AKIAIOSFODNN7EXAMPLE';
-        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
+        if (key === 'BACKUP_S3_ACCESS_KEY_ID') return 'test-access-key-id';
+        if (key === 'BACKUP_S3_SECRET_ACCESS_KEY') return 'test-secret-access-key';
         if (key === 'BACKUP_S3_REGION') return 'eu-central-1';
         return undefined;
       });

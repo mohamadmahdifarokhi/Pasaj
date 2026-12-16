@@ -273,12 +273,12 @@ docker-compose exec mongodb mongosh --eval "db.adminCommand('ping')"
 
 Environment variables are configured in:
 - `docker-compose.yml` - Service-level configuration
-- `.env.docker` - Template for local environment variables
+- `.env.docker.example` - Safe template for local environment variables
 - `docker-compose.override.yml` - Developer-specific overrides
 
 To customize your environment:
-1. Copy `.env.docker` to `.env`
-2. Modify values as needed
+1. Copy `.env.docker.example` to `.env`
+2. Replace the local-only placeholders before using a non-local deployment
 3. Restart services
 
 ## Performance Optimization
