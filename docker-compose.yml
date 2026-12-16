@@ -78,7 +78,7 @@ services:
       TYPESENSE_API_KEY: pasaj_typesense_dev_key
       JWT_SECRET: pasaj_jwt_dev_secret_change_in_production
       JWT_REFRESH_SECRET: pasaj_jwt_refresh_dev_secret_change_in_production
-      APIFY_TOKEN: REDACTED_APIFY_TOKEN
+      APIFY_TOKEN: ${APIFY_TOKEN:-}
       HIKERAPI_KEY: ${HIKERAPI_KEY:-}
       SYNC_COST_PER_REQUEST_IRR: ${SYNC_COST_PER_REQUEST_IRR:-1200}
       ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}

@@ -7,7 +7,11 @@
  */
 const axios = require('axios');
 const mongoose = require('mongoose');
-const token = 'REDACTED_APIFY_TOKEN';
+const token = process.env.APIFY_TOKEN;
+if (!token) {
+  console.error('APIFY_TOKEN is required');
+  process.exit(1);
+}
 const userId = '6a132f1b8dcc0db9c4fa04f1';
 
 async function fetchCommentsForPost(postUrl, maxComments = 200) {

@@ -9,7 +9,11 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const token = 'REDACTED_APIFY_TOKEN';
+const token = process.env.APIFY_TOKEN;
+if (!token) {
+  console.error('APIFY_TOKEN is required');
+  process.exit(1);
+}
 const userId = '6a132f1b8dcc0db9c4fa04f1';
 const uploadDir = '/app/uploads/' + userId;
 
